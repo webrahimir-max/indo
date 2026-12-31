@@ -134,6 +134,59 @@ h3.t{font-size:clamp(30px,5vw,56px);line-height:1.2;margin:2px 0 8px}
 .full.ok{background:var(--olive);box-shadow:0 6px 0 #3e3c14}
 .note{font-size:11px;color:var(--mut);margin-top:10px;text-align:center}
 .fly{position:fixed;z-index:95;width:58px;height:72px;object-fit:cover;border:3px solid #fff;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .8s cubic-bezier(.6,-.2,.3,1),opacity .8s}
+/* fitting line */
+#look{background:radial-gradient(ellipse at 50% 0,#6b3f22,#2b1a10 70%);color:var(--cream)}
+#look .lead{color:#e2c79c}#look .kick{color:var(--mustard)}
+.fl{display:grid;grid-template-columns:1.45fr .85fr;gap:26px;margin-top:26px;align-items:start}
+@media(max-width:900px){.fl{grid-template-columns:1fr;gap:18px}}
+.stg{position:relative;height:min(78vh,680px);min-height:470px;border-radius:26px;overflow:hidden;background:#3a2213;box-shadow:0 30px 60px rgba(0,0,0,.5);touch-action:pan-y;user-select:none}
+@media(max-width:600px){.stg{height:540px;min-height:0;border-radius:20px}}
+.stg .bg{position:absolute;inset:-20px;background:url(scene-boutique.jpg) 62% 40%/cover;filter:blur(4px) brightness(.55) saturate(1.1);transform:scale(1.05)}
+.stg .lamp{position:absolute;top:-10%;left:50%;width:70%;height:115%;transform:translateX(-50%);background:radial-gradient(ellipse 50% 60% at 50% 0,rgba(255,206,130,.42),transparent 70%);mix-blend-mode:screen;pointer-events:none;animation:flick 5s ease-in-out infinite;z-index:1}
+.stg .pool{position:absolute;bottom:6%;left:50%;width:62%;height:24%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,190,110,.35),transparent 65%);z-index:1}
+.q{position:absolute;inset:0;z-index:2}
+.md{position:absolute;bottom:0;left:50%;height:92%;transform-origin:50% 100%;transition:transform 1s cubic-bezier(.45,.05,.25,1),filter 1s,opacity .9s;cursor:pointer;will-change:transform}
+.md .bd{height:100%;transform-origin:50% 100%;animation:breathe 4.6s ease-in-out infinite}
+.md img{height:100%;width:auto;max-width:none;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+@keyframes breathe{0%,100%{transform:scaleY(1) rotate(0)}30%{transform:scaleY(1.011) rotate(.35deg)}65%{transform:scaleY(1.004) rotate(-.35deg)}}
+.md.walk .bd{animation:walk .5s ease-in-out infinite}
+@keyframes walk{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-2.2%) rotate(1deg)}}
+.md .hs{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:rgba(244,228,196,.95);border:2px solid var(--orange);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--rust);opacity:0;transform:scale(.4);transition:.4s;z-index:3}
+.md .hs:before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(244,228,196,.8);animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+.md:not(.front) .hs{pointer-events:none}
+.md.front .hs{opacity:1;transform:scale(1);transition-delay:.9s}
+.ledge{position:absolute;inset-inline:0;bottom:0;height:13%;z-index:4;background:linear-gradient(180deg,#8a5530,#5a3420 30%,#3b2112);box-shadow:0 -10px 30px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;border-top:3px solid #c08a4a}
+.ledge .lt{color:var(--mustard);font-size:clamp(18px,2.4vw,26px);line-height:1}
+.ledge small{font-size:10px;letter-spacing:.25em;color:#e2c79c;opacity:.75;direction:ltr}
+.sign{position:absolute;top:18px;right:18px;z-index:5;background:rgba(30,15,6,.6);backdrop-filter:blur(6px);border:1px solid rgba(223,162,53,.5);border-radius:16px;padding:8px 16px;text-align:right;transition:opacity .4s,transform .4s}
+.sign.sw{opacity:0;transform:translateY(-8px)}
+.sign .it{display:block;color:var(--mustard);font-size:15px}.sign b{font-size:22px;font-weight:400}
+.stg .arr{top:46%;z-index:6}.stg .arr.p{right:12px}.stg .arr.n{left:12px}
+.hint{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);z-index:6;background:rgba(30,15,6,.75);padding:6px 14px;border-radius:20px;font-size:12px;white-space:nowrap;transition:opacity .5s}
+.hint.off{opacity:0;pointer-events:none}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.dots button{width:10px;height:10px;border-radius:10px;background:rgba(244,228,196,.35);transition:.3s}.dots button.on{width:28px;background:var(--mustard)}
+.rail{position:relative;padding-top:16px}
+.rail .bar{height:8px;border-radius:8px;background:linear-gradient(180deg,#f2f2f2,#9a9a9a 60%,#d8d8d8);box-shadow:0 4px 8px rgba(0,0,0,.4);margin:0 6px}
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:300px}
+@media(min-width:901px){.tags{grid-template-columns:1fr}}
+.tg{position:relative;margin-top:26px;background:var(--cream);color:var(--ink);border-radius:16px;padding:12px;transform-origin:50% -26px;animation:swing 1.3s cubic-bezier(.3,1.6,.5,1) both;box-shadow:0 14px 26px rgba(0,0,0,.35);transition:box-shadow .3s,outline-color .3s;outline:2px dashed rgba(156,58,28,.3);outline-offset:-7px}
+.tg:before{content:"";position:absolute;top:-26px;left:50%;width:2px;height:26px;background:#d8c39a}
+.tg:after{content:"";position:absolute;top:-6px;left:50%;width:10px;height:10px;margin-left:-4px;border-radius:50%;background:var(--brown);box-shadow:0 0 0 3px var(--cream)}
+@keyframes swing{0%{transform:rotate(-24deg) translateY(-30px);opacity:0}60%{transform:rotate(5deg);opacity:1}80%{transform:rotate(-2deg)}100%{transform:none}}
+.tg.hl{outline:2px solid var(--orange);box-shadow:0 0 0 6px rgba(200,86,28,.35),0 14px 26px rgba(0,0,0,.35);animation:wig .6s}
+@keyframes wig{30%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}}
+@media(min-width:901px){.tg{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}}
+.tg .im{background:radial-gradient(circle at 50% 40%,#fff6e4,#ead3a8);border-radius:12px;height:150px;display:grid;place-items:center;overflow:hidden}
+.tg .im img{max-height:138px;max-width:92%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(60,30,10,.25))}
+.tg .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font-size:12px;margin-left:6px}
+.tg .t{font-weight:800;font-size:14px;margin-top:6px}.tg .m{font-size:12px;color:var(--mut)}.tg .pr{color:var(--rust);font-weight:800;font-size:14px}
+.tg .sz button{width:32px;height:32px;font-size:12px}
+@media(max-width:400px){.tg .sz button{width:28px;height:28px}}
+.rail .full{margin-top:18px}
+.rail .note{color:#d7bd93}
+
 /* living room */
 .room{min-height:100svh;display:flex;align-items:flex-end;color:var(--cream);overflow:hidden;padding:0}
 .room>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
@@ -225,15 +278,20 @@ footer small{display:block;margin-top:14px;font-size:12px;opacity:.6}
 <div class="mq"><div id="mqIn"><span class="lt">Born to be bold</span><i></i><span>تولید محدود</span><i></i><span class="it">Autumn tones, vintage soul</span><i></i><span>ارسال به سراسر ایران</span><i></i><span class="lt">70s · 80s</span><i></i><span>سایز ۳۴ تا ۴۲</span><i></i></div></div>
 
 <section id="look"><div class="in">
-<div class="rv"><div class="kick">Shop the look</div><h3 class="t fa-d">لوک رو ببین، همون‌جا بخر</h3><p class="lead">هر لوک با همه تیکه‌هاش؛ سایز رو انتخاب کنید و یه تیکه یا کل لوک رو با یک لمس به سبد اضافه کنید.</p></div>
-<div class="looks" id="looks"></div>
-<div class="stl">
-<div><div class="frame" id="frame"><div class="stage" id="stage"><div class="cnt" id="cnt"></div></div>
+<div class="rv"><div class="kick">The fitting line</div><h3 class="t fa-d">مدل‌ها منتظر نوبت شمان</h3><p class="lead">هر مدل یه لوک کامل تنشه. روی مدل بعدی بزنید یا ورق بزنید تا بیاد جلو؛ روی نقطه‌های روی لباس بزنید تا همون تیکه رو ببینید و بخرید.</p></div>
+<div class="fl">
+<div class="stg" id="stg"><div class="bg"></div><div class="lamp"></div><div class="pool"></div>
+<div class="sign" id="sign"><span class="it" id="sgEn"></span><b class="fa-d" id="sgFa"></b></div>
+<div class="q" id="q"></div>
+<div class="ledge"><span class="lt">Indo Heritage</span><small>EST. TABRIZ · LIMITED PIECES</small></div>
 <button class="arr p" id="prev" aria-label="قبلی">→</button><button class="arr n" id="next" aria-label="بعدی">←</button>
-<div class="cap2"><span class="it" id="lkEn"></span><b id="lkFa"></b></div></div>
-<div class="thumbs" id="thumbs"></div></div>
-<div class="tag" id="panel"></div>
-</div></div></section>
+<div class="hint" id="hint">👆 روی مدل بعدی بزنید</div>
+</div>
+<div class="rail"><div class="bar"></div><div class="tags" id="tags"></div>
+<button class="full" id="full"></button><div class="note">سایز پیش‌فرض ۳۸؛ روی هر برچسب قابل تغییره</div></div>
+</div>
+<div class="dots" id="dots"></div>
+</div></section>
 
 <section class="room" id="room"><img src="scene-home.jpg" alt="اتاق نشیمن دهه ۷۰" loading="lazy">
 <div class="in rv"><div><div class="kick" style="color:var(--mustard)">The listening room</div><h3 class="fa-d">یه صفحه بذارید، لوک بعدی رو انتخاب کنید</h3><p>سایت شما فقط فروشگاه نیست؛ حس یه عصر پاییزی توی یه خونه اروپایی دهه ۷۰ رو به مشتری می‌ده. روی گرامافون بزنید.</p></div>
@@ -272,14 +330,10 @@ const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const money=n=>fa(n.toLocaleString('en-US').replace(/,/g,'٬'))+' تومان';
 const SZ=[34,36,38,40,42];
 const LOOKS=[
-{en:'Folklore, ’74',fa:'فولکلور',story:'بافت سفید با حاشیه‌دوزی قلاب‌بافی و دوخت ضربدری؛ یه تیکه یونیک که حتی هدیه ارزشمندی می‌شه.',imgs:['l1a.jpg','l1b.jpg','l1c.jpg'],
- items:[{id:'f1',t:'بافت فولکلور دست‌دوز',m:'شیری · حاشیه قرمز و مشکی',p:3450000,img:'l1c.jpg'},{id:'f2',t:'یقه‌اسکی مشکی',m:'بافت نرم · زیرپوش لوک',p:980000,img:'l1b.jpg'}]},
-{en:'Journal ’93',fa:'ژورنال ۱۹۹۳',story:'ست دوتیکه بافت که از یک ژورنال سال ۱۹۹۳ بازآفرینی شده؛ الیاف مرغوب و لطیف، برای نوجوان و بزرگسال.',imgs:['l2a.jpg','l2b.jpg','l2c.jpg'],
- items:[{id:'j1',t:'تاپ بافت راه‌راه',m:'آبی و سفید · آستین کوتاه',p:1650000,img:'l2a.jpg'},{id:'j2',t:'ژیله بلند بافت طرح‌دار',m:'آبی دنیم · طرح سنتی',p:2900000,img:'l2c.jpg'}]},
-{en:'Somewhere in 1983',fa:'آلوی پاییزی',story:'رنگ‌های پاییزی و روح وینتیج؛ کت کمربنددار با شانه‌های ساختاریافته برای روزهای سرد.',imgs:['l3a.jpg','l3b.jpg','l3c.jpg'],
- items:[{id:'a1',t:'کت کمربنددار آلویی',m:'فاستونی · سرشانه‌دار',p:4200000,img:'l3a.jpg'},{id:'a2',t:'شلوار پارچه‌ای مشکی',m:'راسته · قد نود',p:1950000,img:'l3b.jpg'}]},
-{en:'The statement suit',fa:'زن باوقار',story:'استایلی که قدرت رو از لباس نشون می‌ده؛ کت یقه‌پهن و دامن میدی هم‌رنگ.',imgs:['l4a.jpg'],
- items:[{id:'s1',t:'کت یقه‌پهن طوسی',m:'اورسایز · دکمه‌دار',p:4600000,img:'l4a.jpg'},{id:'s2',t:'دامن میدی طوسی',m:'هم‌رنگ کت · فاق بلند',p:2100000,img:'l4a.jpg'}]}];
+{en:'Folklore, ’74',fa:'فولکلور',img:'q1.webp',items:[{id:'f1',t:'بافت فولکلور دست‌دوز',m:'شیری · حاشیه‌دوزی قرمز و مشکی',p:3450000,img:'p_sweater.webp',x:50,y:62}]},
+{en:'Journal ’93',fa:'ژورنال ۱۹۹۳',img:'q2.webp',items:[{id:'j1',t:'تاپ بافت راه‌راه',m:'آبی و سفید · آستین کوتاه',p:1650000,img:'p_top.webp',x:50,y:38},{id:'j2',t:'ژیله بلند بافت طرح‌دار',m:'آبی دنیم · طرح سنتی',p:2900000,img:'p_cardi.webp',x:16,y:62}]},
+{en:'Somewhere in 1983',fa:'آلوی پاییزی',img:'q3.webp',items:[{id:'a1',t:'کت کمربنددار آلویی',m:'فاستونی · سرشانه‌دار',p:4200000,img:'p_coat.webp',x:46,y:52},{id:'a2',t:'شلوار پارچه‌ای مشکی',m:'راسته · فاق بلند',p:1950000,img:'p_pants.webp',x:52,y:84}]},
+{en:'The statement suit',fa:'زن باوقار',img:'q4.webp',items:[{id:'s1',t:'کت یقه‌پهن طوسی',m:'اورسایز · کمربنددار',p:4600000,img:'p_jacket.webp',x:52,y:42},{id:'s2',t:'دامن میدی طوسی',m:'هم‌رنگ کت · فاق بلند',p:2100000,img:'p_skirt.webp',x:52,y:80}]}];
 let L=0,P=0,timer=null;const sel={};const bag=[];
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
@@ -324,35 +378,52 @@ document.querySelectorAll('.pol').forEach(p=>{let base=p.classList.contains('b')
  p.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX-dx;sy=e.clientY-dy;p.setPointerCapture(e.pointerId);p.style.transition='none';buzz(10)});
  p.addEventListener('pointermove',e=>{if(!drag)return;dx=e.clientX-sx;dy=e.clientY-sy;p.style.transform=`translate(${dx}px,${dy}px) rotate(${base+dx*.03}deg) scale(1.05)`});
  p.addEventListener('pointerup',()=>{drag=false;p.style.transition='transform .6s cubic-bezier(.3,1.5,.5,1)';dx=0;dy=0;p.style.transform=`rotate(${base}deg)`})});
-const fr=$('frame');fr.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=fr.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fr.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg) rotate(-1.2deg)`});
-fr.addEventListener('pointerleave',()=>fr.style.transform='');
-
-/* shop the look */
-$('looks').innerHTML=LOOKS.map((l,i)=>`<button data-i="${i}">${fa(String(i+1).padStart(2,'0'))} · ${l.fa}</button>`).join('');
-$('looks').onclick=e=>{const b=e.target.closest('button');if(b){buzz(10);go(+b.dataset.i)}};
-function render(){const l=LOOKS[L];
- document.querySelectorAll('#looks button').forEach((b,i)=>b.classList.toggle('on',i===L));
- $('cnt').textContent=`LOOK ${String(L+1).padStart(2,'0')} / ${String(LOOKS.length).padStart(2,'0')}`;$('lkEn').textContent=l.en;$('lkFa').textContent=l.fa;
- const st=$('stage');st.querySelectorAll('.ph').forEach(e=>e.remove());
- l.imgs.forEach((s,i)=>{const d=document.createElement('div');d.className='ph'+(i===P?' cur':'');d.dataset.i=i;d.innerHTML=`<img src="${s}" alt="${l.fa}">`;st.prepend(d)});
- $('thumbs').innerHTML=l.imgs.map((s,i)=>`<button class="${i===P?'on':''}" data-i="${i}"><img src="${s}" alt=""></button>`).join('');
- const tot=l.items.reduce((a,x)=>a+x.p,0);
- $('panel').innerHTML=`<h4>برچسب این لوک</h4><div class="ttl fa-d">${l.fa}</div><div class="story">${l.story}</div>`+
- l.items.map((x,k)=>{sel[x.id]=sel[x.id]||38;const inBag=bag.some(b=>b.id===x.id);return `<div class="pc" style="animation-delay:${k*.12}s"><img src="${x.img}" alt=""><div><div class="t">${x.t}</div><div class="m">${x.m}</div><div class="pr">${money(x.p)}</div><div class="sz">${SZ.map(s=>`<button data-id="${x.id}" data-s="${s}" class="${sel[x.id]===s?'on':''}">${fa(s)}</button>`).join('')}</div><button class="add ${inBag?'ok':''}" data-add="${x.id}">${inBag?'✓ در سبد':'افزودن +'}</button></div></div>`}).join('')+
- `<button class="full" id="full"><span>خرید کل لوک</span><span>${money(tot)}</span></button><div class="note">سایز پیش‌فرض ۳۸؛ قبل از افزودن قابل تغییر است</div>`;
- cycle()}
-function show(i){P=i;document.querySelectorAll('#stage .ph').forEach(e=>e.classList.toggle('cur',+e.dataset.i===P));document.querySelectorAll('#thumbs button').forEach((b,k)=>b.classList.toggle('on',k===P));cycle()}
-function cycle(){clearTimeout(timer);timer=setTimeout(()=>{const n=LOOKS[L].imgs.length;if(n>1)show((P+1)%n)},4500)}
-function go(i){L=(i+LOOKS.length)%LOOKS.length;P=0;render()}
-$('prev').onclick=()=>{buzz(10);go(L-1)};$('next').onclick=()=>{buzz(10);go(L+1)};
-$('thumbs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
-let tx=null;$('stage').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-$('stage').addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){buzz(10);go(d>0?L+1:L-1)}tx=null});
-addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(L+1);if(e.key==='ArrowRight')go(L-1)});
-$('panel').onclick=e=>{
+/* fitting line: living models queue */
+const Q=$('q'),STG=$('stg');let order=LOOKS.map((_,i)=>i),busy=false;
+const els=LOOKS.map((l,i)=>{const d=document.createElement('div');d.className='md';d.dataset.i=i;
+ d.innerHTML=`<div class="bd" style="animation-delay:${-i*1.3}s"><img src="${l.img}" alt="${l.fa}" draggable="false">${l.items.map((x,k)=>`<button class="hs" data-hs="${x.id}" style="left:${x.x}%;top:${x.y}%" aria-label="${x.t}">${fa(k+1)}</button>`).join('')}</div>`;
+ const bd=d.querySelector('.bd');const im=d.querySelector('img');
+ // keep hotspots relative to image box
+ im.addEventListener('load',()=>{bd.style.width=im.offsetWidth+'px'});bd.style.position='relative';
+ Q.appendChild(d);return d});
+function slot(k){const W=STG.clientWidth,m=W<600;
+ const S=m?[[0,1,1,0,1],[-.36,.66,.5,1.5,1],[-.52,.54,.38,2.5,.85],[-.66,.46,.3,3,0]]:[[0,1,1,0,1],[-.31,.72,.55,1.2,1],[-.47,.58,.42,2,1],[-.6,.48,.32,3,.8]];
+ if(k==='exit')return{t:`translateX(calc(-50% + ${W*.62}px)) scale(1.04)`,f:'brightness(1) blur(0)',o:0,z:9};
+ if(k==='back')return{t:`translateX(calc(-50% + ${-W*.8}px)) scale(.4)`,f:'brightness(.3) blur(3px)',o:0,z:1};
+ const s=S[Math.min(k,3)];return{t:`translateX(calc(-50% + ${W*s[0]}px)) scale(${s[1]})`,f:`brightness(${s[2]}) blur(${s[3]}px)`,o:s[4],z:8-k}}
+function put(el,p,instant){if(instant)el.style.transition='none';el.style.transform=p.t;el.style.filter=p.f;el.style.opacity=p.o;el.style.zIndex=p.z;if(instant){void el.offsetWidth;el.style.transition=''}}
+function layout(walk){order.forEach((li,k)=>{const el=els[li];el.classList.toggle('front',k===0);put(el,slot(k));if(walk){el.classList.add('walk');setTimeout(()=>el.classList.remove('walk'),1000)}})}
+function step(dir){if(busy)return;busy=true;$('hint').classList.add('off');
+ if(dir>0){const out=els[order[0]];out.classList.remove('front');out.classList.add('walk');put(out,slot('exit'));order.push(order.shift());
+  order.slice(0,-1).forEach((li,k)=>{const el=els[li];el.classList.toggle('front',k===0);el.classList.add('walk');put(el,slot(k));setTimeout(()=>el.classList.remove('walk'),1000)});
+  setTimeout(()=>{out.classList.remove('walk');put(out,slot('back'),true);put(out,slot(order.length-1))},950)}
+ else{const li=order.pop();order.unshift(li);put(els[li],slot('exit'),true);layout(true)}
+ L=order[0];swapInfo();setTimeout(()=>busy=false,700)}
+function goTo(i){const k=order.indexOf(i);if(k<=0)return;let n=k;const t=()=>{step(1);if(--n>0)setTimeout(t,520)};t()}
+function swapInfo(){const s=$('sign');s.classList.add('sw');setTimeout(()=>{$('sgEn').textContent=LOOKS[L].en;$('sgFa').textContent=LOOKS[L].fa;s.classList.remove('sw')},350);
+ $('dots').innerHTML=LOOKS.map((_,i)=>`<button class="${i===L?'on':''}" data-i="${i}" aria-label="لوک ${fa(i+1)}"></button>`).join('');render(true)}
+function render(anim){const l=LOOKS[L];const tot=l.items.reduce((a,x)=>a+x.p,0);
+ $('tags').innerHTML=l.items.map((x,k)=>{sel[x.id]=sel[x.id]||38;const inBag=bag.some(b=>b.id===x.id);
+  return `<div class="tg" id="tg-${x.id}" style="${anim?`animation-delay:${.35+k*.18}s`:'animation:none'}"><div class="im"><img src="${x.img}" alt="${x.t}"></div><div><div class="t"><span class="n">${fa(k+1)}</span>${x.t}</div><div class="m">${x.m}</div><div class="pr">${money(x.p)}</div><div class="sz">${SZ.map(s=>`<button data-id="${x.id}" data-s="${s}" class="${sel[x.id]===s?'on':''}">${fa(s)}</button>`).join('')}</div><button class="add ${inBag?'ok':''}" data-add="${x.id}">${inBag?'✓ در سبد':'افزودن +'}</button></div></div>`}).join('');
+ const all=l.items.every(x=>bag.some(b=>b.id===x.id));const f=$('full');f.classList.toggle('ok',all);
+ f.innerHTML=`<span>${all?'✓ کل لوک در سبد':(l.items.length>1?'خرید کل لوک':'افزودن این لوک')}</span><span>${money(tot)}</span>`}
+$('prev').onclick=e=>{e.stopPropagation();buzz(10);step(-1)};$('next').onclick=e=>{e.stopPropagation();buzz(10);step(1)};
+$('dots').onclick=e=>{const b=e.target.closest('button');if(b){buzz(10);goTo(+b.dataset.i)}};
+Q.addEventListener('click',e=>{const h=e.target.closest('.hs');
+ if(h){e.stopPropagation();buzz(15);const t=$('tg-'+h.dataset.hs);if(t){t.classList.remove('hl');void t.offsetWidth;t.classList.add('hl');if(innerWidth<900)t.scrollIntoView({behavior:'smooth',block:'center'})}return}
+ const m=e.target.closest('.md');if(!m)return;const i=+m.dataset.i;if(i!==L){buzz(12);goTo(i)}});
+let tx=null;STG.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+STG.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){buzz(10);step(d>0?1:-1)}tx=null});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(1);if(e.key==='ArrowRight')step(-1)});
+addEventListener('resize',()=>layout(false));
+// subtle parallax of the boutique behind the queue
+STG.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=STG.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5;STG.querySelector('.bg').style.transform=`scale(1.08) translateX(${-x*18}px)`});
+$('tags').onclick=e=>{
  const s=e.target.closest('.sz button');if(s){buzz(8);sel[s.dataset.id]=+s.dataset.s;s.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===s));return}
- const a=e.target.closest('[data-add]');if(a){const x=LOOKS[L].items.find(i=>i.id===a.dataset.add);addItem(x,a);a.classList.add('ok');a.textContent='✓ در سبد';return}
- const f=e.target.closest('#full');if(f){LOOKS[L].items.forEach((x,k)=>setTimeout(()=>addItem(x,f),k*200));f.classList.add('ok');f.firstElementChild.textContent='✓ کل لوک به سبد اضافه شد';document.querySelectorAll('#panel .add').forEach(b=>{b.classList.add('ok');b.textContent='✓ در سبد'})}};
+ const a=e.target.closest('[data-add]');if(a){const x=LOOKS[L].items.find(i=>i.id===a.dataset.add);addItem(x,a);a.classList.add('ok');a.textContent='✓ در سبد';setTimeout(()=>render(false),850)}};
+$('full').onclick=()=>{const f=$('full');LOOKS[L].items.filter(x=>!bag.some(b=>b.id===x.id)).forEach((x,k)=>setTimeout(()=>addItem(x,f),k*200));setTimeout(()=>render(false),1100)};
+layout(false);$('sgEn').textContent=LOOKS[0].en;$('sgFa').textContent=LOOKS[0].fa;swapInfo();
+
 function chime(){if(!AC||!playing)return;const t=AC.currentTime;note(84,t,.5,.05);note(88,t+.07,.5,.04)}
 function addItem(x,from){buzz([20,40,20]);chime();
  const ex=bag.find(b=>b.id===x.id&&b.s===sel[x.id]);ex?ex.q++:bag.push({...x,s:sel[x.id],q:1});
@@ -383,7 +454,7 @@ const io3=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('
 document.querySelectorAll('.ws figure').forEach(f=>io3.observe(f));
 addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight)$('heroImg').style.transform=`translateY(${y*.25}px) scale(${1+y*.00025})`},{passive:true});
 addEventListener('resize',upd);
-render();upd();
+upd();
 </script>
 </body>
 </html>
