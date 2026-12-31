@@ -13,8 +13,8 @@
 <style>
 :root{--brown:#2b1a10;--brown2:#3d2617;--wood:#5a3620;--cream:#f4e4c4;--cream2:#ead3a8;--orange:#c8561c;--mustard:#dfa235;--olive:#6e6b2b;--rust:#9c3a1c;--ink:#24150c;--mut:#8a6a4c}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--cream);color:var(--ink);line-height:1.8;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip;font-family:Vazirmatn,Tahoma,sans-serif;background:var(--cream);color:var(--ink);line-height:1.8;overflow-x:hidden}
 img{display:block;max-width:100%}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .fa-d{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;letter-spacing:0}
@@ -167,7 +167,7 @@ h3.t{font-size:clamp(30px,5vw,56px);line-height:1.2;margin:2px 0 8px}
 .hint.off{opacity:0;pointer-events:none}
 .dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
 .dots button{width:10px;height:10px;border-radius:10px;background:rgba(244,228,196,.35);transition:.3s}.dots button.on{width:28px;background:var(--mustard)}
-.rail{position:relative;padding-top:16px}
+.rail{position:relative;padding-top:16px;overflow:hidden;overflow:clip;padding-inline:4px;padding-bottom:8px;margin-inline:-4px}
 .rail .bar{height:8px;border-radius:8px;background:linear-gradient(180deg,#f2f2f2,#9a9a9a 60%,#d8d8d8);box-shadow:0 4px 8px rgba(0,0,0,.4);margin:0 6px}
 .tags{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:300px}
 @media(min-width:901px){.tags{grid-template-columns:1fr}}
